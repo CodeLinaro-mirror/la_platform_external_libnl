@@ -3,6 +3,7 @@ cc_library {
     name: "libnl",
     host_supported: true,
     vendor_available: true,
+    product_available: true,
     vndk: {
         enabled: true,
     },
@@ -11,7 +12,7 @@ cc_library {
         darwin: {
             enabled: false,
         },
-        host: {
+        linux_glibc: {
             local_include_dirs: [
                 "include/linux-private",
             ],
