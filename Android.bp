@@ -120,8 +120,16 @@ cc_library {
     ],
 }
 
-cc_library_static {
-    name: "libnl_static",
+// `libnl_for_apk` is a shared library version of `libnl` with `sdk_version` set,
+// which makes it usable for APK targets.
+cc_library_shared {
+    name: "libnl_for_apk",
     defaults: ["libnl_defaults"],
     sdk_version: "current",
+    // Must be hardcoded because `apex_inherit` cannot be used for non
+    // APK-in-APEX cases (e.g. NetworkStack standalone APK).
+    min_sdk_version: "31",
+    visibility: [
+        "//packages/modules/NetworkStack:__subpackages__",
+    ],
 }
