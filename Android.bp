@@ -34,13 +34,8 @@ license {
     ],
 }
 
-cc_library {
-    name: "libnl",
-    host_supported: true,
-    vendor_available: true,
-    product_available: true,
-    recovery_available: true,
-
+cc_defaults {
+    name: "libnl_defaults",
     target: {
         darwin: {
             enabled: false,
@@ -105,10 +100,36 @@ cc_library {
         integer_overflow: true,
         blocklist: "libnl_blocklist.txt",
     },
+
+    min_sdk_version: "apex_inherit",
+}
+
+cc_library {
+    name: "libnl",
+    defaults: ["libnl_defaults"],
+    host_supported: true,
+    vendor_available: true,
+    product_available: true,
+    recovery_available: true,
+
     apex_available: [
         "//apex_available:platform",
+        "com.android.tethering",
         "com.android.virt",
         "com.android.wifi",
     ],
-    min_sdk_version: "apex_inherit",
+}
+
+// `libnl_for_apk` is a shared library version of `libnl` with `sdk_version` set,
+// which makes it usable for APK targets.
+cc_library_shared {
+    name: "libnl_for_apk",
+    defaults: ["libnl_defaults"],
+    sdk_version: "current",
+    // Must be hardcoded because `apex_inherit` cannot be used for non
+    // APK-in-APEX cases (e.g. NetworkStack standalone APK).
+    min_sdk_version: "31",
+    visibility: [
+        "//packages/modules/NetworkStack:__subpackages__",
+    ],
 }
